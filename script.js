@@ -341,7 +341,7 @@
     if (scrollToInvite) {
       const target = document.getElementById("invitation");
       if (target) {
-        window.setTimeout(() => target.scrollIntoView({ behavior: "smooth" }), 180);
+        window.setTimeout(() => smoothScrollTo(target, 1050), 180);
       }
     }
   }
@@ -353,7 +353,7 @@
   }
 
   /* -----------------------------------------------------------------------
-     5. Scroll Reveal + Gentle Parallax
+     5. Silky Smooth Scroll Engine, Anchor Gliding, Progress Bar & Parallax
      ----------------------------------------------------------------------- */
   const revealObserver = new IntersectionObserver(
     (entries) => {
@@ -376,55 +376,219 @@
   const heroDome = document.getElementById("heroDome");
   const palaceImg = document.getElementById("palaceImg");
   const carImg = document.getElementById("carImg");
+  const scrollProgress = document.getElementById("scrollProgress");
 
-  let ticking = false;
-  function handleScroll() {
-    const y = window.scrollY || 0;
-    if (nav) nav.classList.toggle("is-scrolled", y > 40);
+  const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+  const maxScrollY = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
 
-    if (!prefersReducedMotion) {
-      if (heroDome && y < window.innerHeight * 1.2) {
-        const shift = Math.min(y * 0.14, 90);
-        const scale = 1 + Math.min(y * 0.00018, 0.08);
-        heroDome.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-      }
+  // State for damped wheel momentum + smooth parallax
+  let wheelTargetY = window.scrollY || 0;
+  let wheelCurrentY = wheelTargetY;
+  let wheelAnimating = false;
+  let isProgrammaticScroll = false;
 
-      if (palaceImg) {
-        const rect = palaceImg.getBoundingClientRect();
-        const vh = window.innerHeight;
-        if (rect.bottom > 0 && rect.top < vh) {
-          const progress = (vh - rect.top) / (vh + rect.height);
-          const ty = (progress - 0.5) * -28;
-          const sc = 1.04 + progress * 0.05;
-          palaceImg.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
-        }
-      }
+  // Damped parallax state
+  let pDomeY = 0;
+  let pPalaceY = 0;
+  let pCarProgress = 0;
 
-      if (carImg) {
-        const rect = carImg.getBoundingClientRect();
-        const vh = window.innerHeight;
-        if (rect.bottom > 0 && rect.top < vh) {
-          const progress = Math.min(Math.max((vh - rect.top) / (vh * 0.9), 0), 1);
-          const sc = 0.94 + progress * 0.08;
-          const ty = (1 - progress) * 18;
-          carImg.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
-        }
-      }
-    }
-    ticking = false;
+  // Ease out cubic/quart for royal anchor gliding
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   }
 
+  let anchorRafId = null;
+  function smoothScrollTo(targetOrSelector, duration = 1050) {
+    const targetEl =
+      typeof targetOrSelector === "string"
+        ? document.querySelector(targetOrSelector)
+        : targetOrSelector;
+    if (!targetEl) return;
+
+    const navOffset = targetEl.id === "hero" ? 0 : 66;
+    const rawDest = targetEl.getBoundingClientRect().top + (window.scrollY || 0) - navOffset;
+    const destY = Math.min(Math.max(0, rawDest), maxScrollY());
+
+    if (prefersReducedMotion) {
+      window.scrollTo(0, destY);
+      return;
+    }
+
+    if (anchorRafId) {
+      window.cancelAnimationFrame(anchorRafId);
+      anchorRafId = null;
+    }
+    wheelAnimating = false;
+    isProgrammaticScroll = true;
+
+    const startY = window.scrollY || 0;
+    const dist = destY - startY;
+    const startTime = performance.now();
+
+    function step(now) {
+      const elapsed = now - startTime;
+      const t = Math.min(elapsed / duration, 1);
+      const nextY = startY + dist * easeInOutCubic(t);
+      window.scrollTo({ top: nextY, behavior: "instant" });
+      wheelTargetY = nextY;
+      wheelCurrentY = nextY;
+      updateScrollVisuals(nextY);
+      if (t < 1) {
+        anchorRafId = window.requestAnimationFrame(step);
+      } else {
+        anchorRafId = null;
+        isProgrammaticScroll = false;
+      }
+    }
+    anchorRafId = window.requestAnimationFrame(step);
+  }
+
+  function updateScrollVisuals(y) {
+    if (nav) nav.classList.toggle("is-scrolled", y > 40);
+
+    if (scrollProgress) {
+      const max = maxScrollY();
+      const ratio = max > 0 ? Math.min(Math.max(y / max, 0), 1) : 0;
+      scrollProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+
+    if (prefersReducedMotion) return;
+
+    const vh = window.innerHeight;
+    if (heroDome && y < vh * 1.25) {
+      const targetShift = Math.min(y * 0.14, 92);
+      pDomeY += (targetShift - pDomeY) * 0.18;
+      const scale = 1 + Math.min(y * 0.00018, 0.08);
+      heroDome.style.transform = `translate3d(0, ${pDomeY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+    }
+
+    if (palaceImg) {
+      const rect = palaceImg.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < vh) {
+        const progress = (vh - rect.top) / (vh + rect.height);
+        const targetTy = (progress - 0.5) * -32;
+        pPalaceY += (targetTy - pPalaceY) * 0.16;
+        const sc = 1.04 + progress * 0.055;
+        palaceImg.style.transform = `translate3d(0, ${pPalaceY.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
+      }
+    }
+
+    if (carImg) {
+      const rect = carImg.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < vh) {
+        const targetP = Math.min(Math.max((vh - rect.top) / (vh * 0.9), 0), 1);
+        pCarProgress += (targetP - pCarProgress) * 0.16;
+        const sc = 0.93 + pCarProgress * 0.09;
+        const ty = (1 - pCarProgress) * 20;
+        carImg.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
+      }
+    }
+  }
+
+  // Smooth inertia wheel scrolling on desktop mice (leaves mobile touch & textareas native)
+  function canScrollElement(el, deltaY) {
+    let node = el;
+    while (node && node !== document.body && node !== document.documentElement) {
+      if (node.tagName === "TEXTAREA" || node.tagName === "SELECT") return true;
+      const style = window.getComputedStyle(node);
+      const oy = style.overflowY;
+      if ((oy === "auto" || oy === "scroll") && node.scrollHeight > node.clientHeight) {
+        if ((deltaY < 0 && node.scrollTop > 0) || (deltaY > 0 && node.scrollTop + node.clientHeight < node.scrollHeight)) {
+          return true;
+        }
+      }
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  function runWheelInertia() {
+    const diff = wheelTargetY - wheelCurrentY;
+    if (Math.abs(diff) < 0.45) {
+      wheelCurrentY = wheelTargetY;
+      window.scrollTo({ top: wheelCurrentY, behavior: "instant" });
+      updateScrollVisuals(wheelCurrentY);
+      wheelAnimating = false;
+      return;
+    }
+    wheelCurrentY += diff * 0.1;
+    window.scrollTo({ top: wheelCurrentY, behavior: "instant" });
+    updateScrollVisuals(wheelCurrentY);
+    window.requestAnimationFrame(runWheelInertia);
+  }
+
+  if (isFinePointer && !prefersReducedMotion) {
+    window.addEventListener(
+      "wheel",
+      (e) => {
+        if (document.body.classList.contains("is-sealed")) return;
+        if (e.ctrlKey || e.metaKey || e.altKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        if (canScrollElement(e.target, e.deltaY)) return;
+
+        // Normalize wheel delta (line / page / pixel modes)
+        let delta = e.deltaY;
+        if (e.deltaMode === 1) delta *= 32;
+        else if (e.deltaMode === 2) delta *= window.innerHeight * 0.85;
+
+        // Cancel any ongoing anchor glide so manual scrolling takes over immediately
+        if (anchorRafId) {
+          window.cancelAnimationFrame(anchorRafId);
+          anchorRafId = null;
+          isProgrammaticScroll = false;
+        }
+
+        if (!wheelAnimating) {
+          wheelCurrentY = window.scrollY || 0;
+          wheelTargetY = wheelCurrentY;
+        }
+
+        e.preventDefault();
+        wheelTargetY = Math.min(Math.max(0, wheelTargetY + delta * 0.95), maxScrollY());
+        if (!wheelAnimating) {
+          wheelAnimating = true;
+          window.requestAnimationFrame(runWheelInertia);
+        }
+      },
+      { passive: false }
+    );
+  }
+
+  // Smoothly intercept all internal anchor links (#invitation, #celebrations, #venue, etc.)
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const href = link.getAttribute("href");
+      if (!href || href === "#") return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      if (document.body.classList.contains("is-sealed")) {
+        document.body.classList.remove("is-sealed");
+      }
+      smoothScrollTo(target, 1050);
+    });
+  });
+
+  // Keep native scrollbar drags, keyboard arrows, and touch scrolling in sync
+  let ticking = false;
   window.addEventListener(
     "scroll",
     () => {
+      if (!wheelAnimating && !isProgrammaticScroll) {
+        const y = window.scrollY || 0;
+        wheelTargetY = y;
+        wheelCurrentY = y;
+      }
       if (!ticking) {
         ticking = true;
-        window.requestAnimationFrame(handleScroll);
+        window.requestAnimationFrame(() => {
+          updateScrollVisuals(window.scrollY || 0);
+          ticking = false;
+        });
       }
     },
     { passive: true }
   );
-  handleScroll();
+  updateScrollVisuals(window.scrollY || 0);
 
   /* -----------------------------------------------------------------------
      6. Live Countdown Timer
