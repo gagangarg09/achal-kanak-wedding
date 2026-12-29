@@ -49,9 +49,8 @@ window.WEDDING_CONFIG = {
   countdownTargetISO: "2027-01-19T17:00:00+05:30",
   countdownSubtitle: "Until the royal Baraat departs for Lee Grand Banquet, Meerut",
 
-  // Optional custom background music MP3 URL.
-  // Leave empty ("") to use the gentle built-in ambient chime.
-  audioUrl: "",
+  // Background music file (plays on Open Invitation & via top-right sound button)
+  audioUrl: "./bg-music.mp3",
 
   // RSVP Configuration
   rsvpEndpoint: "",
