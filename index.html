@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Wedding invitation for Achal Garg &amp; Kanak Bansal — 17 to 20 January 2027, Syana &amp; Meerut." />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Achal &amp; Kanak — Royal Wedding Invitation</title>
+
+  <!-- Refined new typography pairing with royal Devanagari support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Forum&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="icon" type="image/png" href="./lantern.png" />
+</head>
+<body class="is-sealed">
+  <!-- Subtle handmade cotton-paper grain overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Floating navigation -->
+  <nav class="floating-nav" aria-label="Primary">
+    <a class="nav-monogram" href="#hero" data-config="monogram">A &amp; K</a>
+    <div class="nav-links">
+      <a href="#invitation">Invitation</a>
+      <a href="#celebrations">Programme</a>
+      <a href="#countdown">Countdown</a>
+      <a href="#venue">Venue</a>
+      <a href="#family">Family</a>
+      <a href="#rsvp" class="nav-rsvp">RSVP</a>
+    </div>
+    <div class="nav-actions">
+      <button
+        id="musicToggle"
+        class="icon-btn"
+        type="button"
+        aria-label="Toggle ambient music"
+        aria-pressed="false"
+        title="Play ambient music"
+      >
+        <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ==========================================================
+         1. OPENING SCREEN — hero.png + floating lantern.png sky
+         ========================================================== -->
+    <section id="hero" class="hero" aria-label="Opening invitation">
+      <div class="hero-sky" aria-hidden="true"></div>
+      <div class="starfield" id="heroStars" aria-hidden="true"></div>
+      <div class="lantern-layer" id="heroLanterns" aria-hidden="true"></div>
+      <div class="hero-horizon-glow" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <p class="hero-shloka devanagari" data-config="invocationHeading" data-reveal>॥ श्री गणेशाय नमः ॥</p>
+        <div class="hero-ornament" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 28 14" fill="currentColor"><path d="M14 0l3.2 5.2L28 7l-10.8 1.8L14 14l-3.2-5.2L0 7l10.8-1.8z"/></svg>
+          <span></span>
+        </div>
+
+        <h1 class="hero-names">
+          <span data-config="groomFirst">Achal</span>
+          <em class="ampersand">&amp;</em>
+          <span data-config="brideFirst">Kanak</span>
+        </h1>
+        <p class="hero-hindi-sub devanagari" data-config="hindiCoupleLine">अचल संग कनक</p>
+
+        <p class="hero-meta">
+          <span data-config="dateRangeDisplay">17 – 20 January 2027</span>
+          <span class="dot" aria-hidden="true">·</span>
+          <span data-config="city">Syana &amp; Meerut</span>
+        </p>
+
+        <div class="hero-cta-wrap">
+          <button id="openInviteBtn" class="seal-btn" type="button">
+            <span class="seal-btn-ring" aria-hidden="true"></span>
+            <span class="seal-btn-label">Open Invitation</span>
+          </button>
+        </div>
+
+        <a href="#invitation" class="scroll-cue" aria-label="Scroll to invitation">
+          <span>Scroll to enter the palace</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <div class="hero-dome-wrap" aria-hidden="true">
+        <img
+          src="./hero.png"
+          alt=""
+          class="hero-dome"
+          id="heroDome"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         2. MAIN SCROLL SCENE — palace.jpg + Blessing Card
+         ========================================================== -->
+    <section id="invitation" class="palace-section" aria-label="Wedding blessing and invitation">
+      <div class="palace-backdrop" aria-hidden="true"></div>
+      <div class="palace-top-fade" aria-hidden="true"></div>
+
+      <div class="palace-layout">
+        <figure class="palace-frame" data-reveal>
+          <div class="palace-frame-inner">
+            <img
+              src="./palace.jpg"
+              alt="Symmetrical hand-painted sandstone palace with carved arches, marble fountain, and teal water channel at sunset"
+              class="palace-img"
+              id="palaceImg"
+              loading="lazy"
+            />
+          </div>
+        </figure>
+
+        <div class="invitation-card" data-reveal>
+          <div class="card-corner tl" aria-hidden="true"></div>
+          <div class="card-corner tr" aria-hidden="true"></div>
+          <div class="card-corner bl" aria-hidden="true"></div>
+          <div class="card-corner br" aria-hidden="true"></div>
+
+          <p class="shloka-top devanagari" data-config="invocationHeading">॥ श्री गणेशाय नमः ॥</p>
+          <p class="shloka-verse devanagari" data-config="invocationShloka">
+            वक्रतुण्ड महाकाय सूर्यकोटि समप्रभः। निर्विघ्नं कुरु मे देव सर्व कार्येषु सर्वदा॥
+          </p>
+
+          <p class="blessing-quote" data-config="grandparentsLine">
+            With the boundless grace of the Almighty, Mrs. Chandrakanta Garg &amp; Late Mr. Ramkishore Garg (Bhadsyana wale) warmly invite you to celebrate the wedding of their beloved grandson
+          </p>
+
+          <div class="mini-divider dark" aria-hidden="true"><span></span>◆<span></span></div>
+
+          <div class="couple-formal">
+            <div class="person-block">
+              <h2 class="formal-name" data-config="groomFull">Chi. Achal Garg</h2>
+              <p class="parent-line" data-config="groomParents">Son of Mrs. Renu Garg &amp; Mr. Anuj Garg</p>
+            </div>
+            <p class="formal-amp">with</p>
+            <div class="person-block">
+              <h2 class="formal-name" data-config="brideFull">Ayu. Kanak Bansal</h2>
+              <p class="parent-line" data-config="brideParents">Daughter of Mrs. Anu Bansal &amp; Mr. Pintu Bansal (Meerut)</p>
+            </div>
+          </div>
+
+          <p class="cordial-line" data-config="cordialLine">
+            We graciously request the honour of your presence and blessings as two families unite in celebration.
+          </p>
+          <p class="formal-venue" data-config="weddingDayDisplay">Tuesday, 19 January 2027</p>
+          <p class="formal-city">
+            <span data-config="primaryVenue">Lee Grand Banquet</span> · <span data-config="primaryAddress">Rithani / Partapur, Delhi Road, Meerut</span>
+          </p>
+
+          <div class="invite-actions">
+            <button id="saveDateTopBtn" class="btn-gold" type="button">Save the Date</button>
+            <a href="#celebrations" class="btn-ghost-dark">View Programme</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="palace-bottom-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+          <path d="M0,48 C240,8 480,72 720,34 C960,0 1200,64 1440,28 L1440,72 L0,72 Z" fill="var(--ivory)"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         3. MANGALIK KARYAKRAM — haldi.png, mehendi.png, wedding.png, sangeet.png
+         ========================================================== -->
+    <div id="celebrations">
+      <!-- Daylight Rituals (warm ivory parchment) -->
+      <section class="events-chapter chapter-day" aria-labelledby="dayHeading">
+        <header class="chapter-header" data-reveal>
+          <p class="section-kicker devanagari">मांगलिक कार्यक्रम · अध्याय I</p>
+          <h2 id="dayHeading" class="chapter-title">Pre-Wedding Rituals</h2>
+          <p class="chapter-sub">Auspicious beginnings at our family residence in Laxmi Nagar, Syana.</p>
+          <p class="geet-pill" data-config="dailyGeetNote">Traditional Geet every evening at 6:00 PM</p>
+          <div class="mini-divider dark" aria-hidden="true"><span></span>◆<span></span></div>
+        </header>
+
+        <div class="events-list" id="dayEvents"></div>
+      </section>
+
+      <!-- Dusk Arch Divider -->
+      <div class="chapter-transition" aria-hidden="true">
+        <svg viewBox="0 0 1440 96" preserveAspectRatio="none">
+          <path d="M0,0 L1440,0 L1440,22 C1210,88 940,18 720,76 C500,18 230,88 0,22 Z" fill="var(--ivory)"></path>
+        </svg>
+      </div>
+
+      <!-- Wedding & Celebrations (midnight blue & deep teal) -->
+      <section class="events-chapter chapter-night" aria-labelledby="nightHeading">
+        <header class="chapter-header" data-reveal>
+          <p class="section-kicker light devanagari">शुभ-विवाह · अध्याय II</p>
+          <h2 id="nightHeading" class="chapter-title light">Wedding &amp; Revelry</h2>
+          <p class="chapter-sub light">The royal Baraat procession, sacred vows in Meerut, and joyful song.</p>
+          <div class="mini-divider light" aria-hidden="true"><span></span>◆<span></span></div>
+        </header>
+
+        <div class="events-list" id="nightEvents"></div>
+      </section>
+    </div>
+
+    <!-- ==========================================================
+         4. COUNTDOWN — night.jpg + glowing lantern.png
+         ========================================================== -->
+    <section id="countdown" class="countdown-section" aria-labelledby="countdownHeading">
+      <img
+        src="./night.jpg"
+        alt="Grand Rajasthani palace illuminated at night beneath a starry midnight blue sky"
+        class="countdown-bg"
+        loading="lazy"
+      />
+      <div class="countdown-overlay" aria-hidden="true"></div>
+      <div class="lantern-layer" id="countdownLanterns" aria-hidden="true"></div>
+
+      <div class="countdown-inner" data-reveal>
+        <p class="section-kicker light">Counting Down to the Royal Baraat</p>
+        <h2 id="countdownHeading" class="countdown-title">19 January 2027</h2>
+        <p class="countdown-subtitle" data-config="countdownSubtitle">
+          Until the royal Baraat departs for Lee Grand Banquet, Meerut
+        </p>
+
+        <div class="timer-arch" role="timer" aria-live="polite" aria-label="Time remaining until the Baraat departure">
+          <div class="timer-unit">
+            <span class="timer-num" id="cdDays">00</span>
+            <span class="timer-label">Days</span>
+          </div>
+          <span class="timer-sep" aria-hidden="true">:</span>
+          <div class="timer-unit">
+            <span class="timer-num" id="cdHours">00</span>
+            <span class="timer-label">Hours</span>
+          </div>
+          <span class="timer-sep" aria-hidden="true">:</span>
+          <div class="timer-unit">
+            <span class="timer-num" id="cdMinutes">00</span>
+            <span class="timer-label">Minutes</span>
+          </div>
+          <span class="timer-sep" aria-hidden="true">:</span>
+          <div class="timer-unit">
+            <span class="timer-num" id="cdSeconds">00</span>
+            <span class="timer-label">Seconds</span>
+          </div>
+        </div>
+
+        <p class="countdown-done" id="cdDone" hidden>The wedding celebrations are underway — we look forward to welcoming you!</p>
+
+        <div class="countdown-actions">
+          <button id="saveDateBtn" class="btn-gold" type="button">Add to Calendar</button>
+          <a href="#rsvp" class="btn-ghost-light">Confirm Attendance</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         5. ROYAL BARAAT, VENUE & QR MAP — car.png + venue-qr.jpg
+         ========================================================== -->
+    <section id="venue" class="venue-section" aria-labelledby="venueHeading">
+      <div class="venue-inner">
+        <header class="chapter-header" data-reveal>
+          <p class="section-kicker">Baraat &amp; Directions</p>
+          <h2 id="venueHeading" class="chapter-title">The Wedding Venue</h2>
+          <p class="chapter-sub">Scan the QR code or tap below for direct navigation to Lee Grand Banquet, Meerut.</p>
+          <div class="mini-divider dark" aria-hidden="true"><span></span>◆<span></span></div>
+        </header>
+
+        <div class="car-stage" data-reveal>
+          <div class="car-glow" aria-hidden="true"></div>
+          <img
+            src="./car.png"
+            alt="Vintage ivory royal wedding car decorated with white and red flowers"
+            class="car-img"
+            id="carImg"
+            loading="lazy"
+          />
+          <div class="car-shadow" aria-hidden="true"></div>
+        </div>
+
+        <div class="venue-showcase" data-reveal>
+          <div class="venue-info">
+            <p class="venue-eyebrow devanagari">विवाह-स्थल · Main Wedding Venue</p>
+            <h3 class="venue-name" data-config="primaryVenue">Lee Grand Banquet</h3>
+            <p class="venue-address" data-config="primaryAddress">Rithani / Partapur, Delhi Road, Meerut, Uttar Pradesh</p>
+            <p class="venue-baraat-note" data-config="baraatNote">
+              The Royal Baraat will depart by bus at 5:00 PM on Tuesday, 19 January 2027 from our residence at Laxmi Nagar, Bugrasi Road, Syana to Lee Grand Banquet, Partapur, Meerut.
+            </p>
+            <a id="mapLink" href="https://maps.app.goo.gl/xB8qDGFo4dXNsVgh9" target="_blank" rel="noopener noreferrer" class="btn-gold">
+              Open in Google Maps
+            </a>
+          </div>
+
+          <a id="qrLink" href="https://maps.app.goo.gl/xB8qDGFo4dXNsVgh9" target="_blank" rel="noopener noreferrer" class="qr-card" aria-label="Scan or tap to open venue location in Google Maps">
+            <div class="qr-frame">
+              <img src="./venue-qr.jpg" alt="QR code for Lee Grand Banquet, Meerut on Google Maps" loading="lazy" />
+            </div>
+            <span class="qr-caption">Scan for Directions</span>
+          </a>
+        </div>
+
+        <div class="logistics-grid" id="logisticsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         6. FAMILY CIRCLES & BAL MANUHAR (Kids' Invitations)
+         ========================================================== -->
+    <section id="family" class="family-section" aria-labelledby="familyHeading">
+      <div class="family-inner">
+        <header class="chapter-header" data-reveal>
+          <p class="section-kicker light devanagari">स्नेही परिजन · Family</p>
+          <h2 id="familyHeading" class="chapter-title light">With Love &amp; Warm Regards</h2>
+          <p class="chapter-sub light">Our families eagerly await the pleasure of welcoming you.</p>
+          <div class="mini-divider light" aria-hidden="true"><span></span>◆<span></span></div>
+        </header>
+
+        <div class="family-grid" id="familyGrid"></div>
+
+        <div class="bal-manuhar-block" data-reveal>
+          <p class="section-kicker light devanagari">बाल मनुहार</p>
+          <h3 class="bal-heading">Invitations from Our Little Ones</h3>
+          <div class="bal-grid" id="balGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         7. RSVP SECTION
+         ========================================================== -->
+    <section id="rsvp" class="rsvp-section" aria-labelledby="rsvpHeading">
+      <div class="rsvp-inner">
+        <div class="rsvp-card" data-reveal>
+          <div class="card-corner tl" aria-hidden="true"></div>
+          <div class="card-corner tr" aria-hidden="true"></div>
+          <div class="card-corner bl" aria-hidden="true"></div>
+          <div class="card-corner br" aria-hidden="true"></div>
+
+          <header class="rsvp-header">
+            <p class="section-kicker">Kindly Respond</p>
+            <h2 id="rsvpHeading" class="rsvp-title">RSVP</h2>
+            <p class="rsvp-deadline">
+              Please share your response by <strong data-config="rsvpDeadline">10 January 2027</strong>
+            </p>
+            <div class="mini-divider dark" aria-hidden="true"><span></span>◆<span></span></div>
+          </header>
+
+          <form id="rsvpForm" class="rsvp-form" novalidate>
+            <div class="form-row two">
+              <label class="field">
+                <span>Full Name *</span>
+                <input type="text" id="guestName" name="name" placeholder="e.g. Rohan Sharma &amp; Family" required autocomplete="name" />
+              </label>
+              <label class="field">
+                <span>Phone or Email *</span>
+                <input type="text" id="guestContact" name="contact" placeholder="+91 98XXX XXXXX or email" required />
+              </label>
+            </div>
+
+            <fieldset class="field-group">
+              <legend>Will you be joining us? *</legend>
+              <div class="choice-row">
+                <label class="pill-choice">
+                  <input type="radio" name="attending" value="yes" checked />
+                  <span>Joyfully Accepts</span>
+                </label>
+                <label class="pill-choice">
+                  <input type="radio" name="attending" value="no" />
+                  <span>Regretfully Declines</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div id="attendingDetails" class="attending-details">
+              <div class="form-row one">
+                <div class="field">
+                  <span>Number of Guests</span>
+                  <div class="stepper" role="group" aria-label="Number of guests">
+                    <button type="button" id="guestMinus" aria-label="Decrease guests">−</button>
+                    <output id="guestCountOut" for="guestMinus guestPlus">2</output>
+                    <input type="hidden" id="guestCount" name="guests" value="2" />
+                    <button type="button" id="guestPlus" aria-label="Increase guests">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <fieldset class="field-group">
+                <legend>Which events will you grace?</legend>
+                <div class="event-checks" id="rsvpEventChecks"></div>
+              </fieldset>
+            </div>
+
+            <label class="field">
+              <span>Wishes or arrival note</span>
+              <textarea id="guestNote" name="note" rows="3" placeholder="Optional message, bus seat request from Syana, or warm blessings..."></textarea>
+            </label>
+
+            <p class="form-error" id="formError" role="alert" hidden></p>
+
+            <div class="rsvp-buttons">
+              <button type="submit" class="btn-gold full">Confirm RSVP</button>
+              <button type="button" id="whatsappRsvpBtn" class="btn-ghost-dark full">Send via WhatsApp</button>
+            </div>
+          </form>
+
+          <div id="rsvpSuccess" class="rsvp-success" hidden>
+            <div class="success-icon" aria-hidden="true">✦</div>
+            <h3 id="successTitle">With gratitude, your RSVP is saved</h3>
+            <p id="successMsg"></p>
+            <div class="rsvp-buttons">
+              <button type="button" id="successWhatsappBtn" class="btn-gold">Send Copy on WhatsApp</button>
+              <button type="button" id="editRsvpBtn" class="btn-ghost-dark">Update Response</button>
+            </div>
+          </div>
+
+          <div class="concierge-note">
+            <p>
+              <span data-config="contactLabel">RSVP &amp; Family Desk</span> ·
+              <a id="conciergePhoneLink" href="tel:+918393912550" data-config="contactPhone">+91 83939 12550</a> ·
+              <a id="conciergeEmailLink" href="mailto:gagangarg9897@gmail.com" data-config="contactEmail">gagangarg9897@gmail.com</a>
+            </p>
+            <p class="extra-phones" id="extraPhones"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <img src="./lantern.png" alt="" class="footer-lantern" aria-hidden="true" />
+    <p class="footer-monogram" data-config="monogram">A &amp; K</p>
+    <p class="footer-names">
+      <span data-config="groomFirst">Achal</span> &amp; <span data-config="brideFirst">Kanak</span>
+    </p>
+    <p class="footer-hindi devanagari" data-config="hindiCoupleLine">अचल संग कनक</p>
+    <p class="footer-quote" data-config="footerQuote">Your gracious presence and blessings will make this celebration truly complete.</p>
+    <p class="footer-hashtag" data-config="hashtag">#AchalWedsKanak</p>
+    <p class="footer-meta">
+      <span data-config="dateRangeDisplay">17 – 20 January 2027</span> · <span data-config="city">Syana &amp; Meerut</span>
+    </p>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
