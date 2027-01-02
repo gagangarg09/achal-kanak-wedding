@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="./styles.css" />
   <link rel="icon" type="image/png" href="./lantern.png" />
 </head>
-<body class="is-sealed">
+<body>
   <!-- Subtle handmade cotton-paper grain overlay -->
   <div class="paper-grain" aria-hidden="true"></div>
 
@@ -37,6 +37,22 @@
       <a href="#rsvp" class="nav-rsvp">RSVP</a>
     </div>
     <div class="nav-actions">
+      <button
+        id="autoScrollToggle"
+        class="icon-btn"
+        type="button"
+        aria-label="Toggle gentle auto-scroll"
+        aria-pressed="true"
+        title="Pause auto-scroll"
+      >
+        <svg class="icon-scroll-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="6 4 20 12 6 20 6 4"></polygon>
+        </svg>
+        <svg class="icon-scroll-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="6" y="4" width="4" height="16"></rect>
+          <rect x="14" y="4" width="4" height="16"></rect>
+        </svg>
+      </button>
       <button
         id="musicToggle"
         class="icon-btn"
@@ -89,13 +105,6 @@
           <span class="dot" aria-hidden="true">·</span>
           <span data-config="city">Syana &amp; Meerut</span>
         </p>
-
-        <div class="hero-cta-wrap">
-          <button id="openInviteBtn" class="seal-btn" type="button">
-            <span class="seal-btn-ring" aria-hidden="true"></span>
-            <span class="seal-btn-label">Open Invitation</span>
-          </button>
-        </div>
 
         <a href="#invitation" class="scroll-cue" aria-label="Scroll to invitation">
           <span>Scroll to enter the palace</span>

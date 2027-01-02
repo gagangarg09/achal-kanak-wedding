@@ -56,11 +56,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-body.is-sealed {
-  overflow: hidden;
-  height: 100svh;
-}
-
 .devanagari {
   font-family: var(--font-hindi);
   letter-spacing: 0.02em;
@@ -93,13 +88,8 @@ section[id],
   background: linear-gradient(90deg, var(--terracotta) 0%, var(--gold) 52%, var(--gold-bright) 100%);
   box-shadow: 0 0 10px rgba(228, 194, 121, 0.55);
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  will-change: transform;
-}
-
-body:not(.is-sealed) .scroll-progress {
   opacity: 1;
+  will-change: transform;
 }
 
 /* Subtle handmade cotton paper grain */
@@ -129,11 +119,6 @@ body:not(.is-sealed) .scroll-progress {
   color: var(--cream-text);
   transition: background 0.45s var(--ease-royal), border-color 0.45s var(--ease-royal), padding 0.35s var(--ease-royal), opacity 0.45s ease;
   border-bottom: 1px solid transparent;
-}
-
-body.is-sealed .floating-nav {
-  opacity: 0;
-  pointer-events: none;
 }
 
 .floating-nav.is-scrolled {
@@ -190,6 +175,12 @@ body.is-sealed .floating-nav {
   color: var(--midnight);
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
 .icon-btn {
   display: inline-flex;
   align-items: center;
@@ -223,6 +214,18 @@ body.is-sealed .floating-nav {
 }
 
 .icon-btn[aria-pressed="true"] .icon-sound-on {
+  display: block;
+}
+
+.icon-btn .icon-scroll-pause {
+  display: none;
+}
+
+.icon-btn[aria-pressed="true"] .icon-scroll-play {
+  display: none;
+}
+
+.icon-btn[aria-pressed="true"] .icon-scroll-pause {
   display: block;
 }
 
@@ -506,56 +509,6 @@ body.is-sealed .floating-nav {
   color: var(--gold-bright);
 }
 
-.hero-cta-wrap {
-  min-height: 54px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-body:not(.is-sealed) .hero-cta-wrap {
-  display: none;
-}
-
-.seal-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.94rem 2.4rem;
-  border-radius: 999px;
-  border: 1px solid rgba(228, 194, 121, 0.92);
-  background: linear-gradient(135deg, rgba(164, 77, 51, 0.94) 0%, rgba(118, 48, 30, 0.96) 100%);
-  color: #fbf0d9;
-  font-family: var(--font-sans);
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  cursor: pointer;
-  box-shadow: 0 16px 38px -10px rgba(0, 0, 0, 0.62), 0 0 26px rgba(228, 194, 121, 0.3);
-  transition: transform 0.35s var(--ease-royal), box-shadow 0.35s var(--ease-royal);
-}
-
-.seal-btn:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 22px 44px -10px rgba(0, 0, 0, 0.66), 0 0 36px rgba(228, 194, 121, 0.5);
-}
-
-.seal-btn-ring {
-  position: absolute;
-  inset: -6px;
-  border-radius: 999px;
-  border: 1px solid rgba(228, 194, 121, 0.45);
-  animation: pulseRing 2.8s ease-out infinite;
-  pointer-events: none;
-}
-
-@keyframes pulseRing {
-  0% { transform: scale(0.98); opacity: 0.75; }
-  100% { transform: scale(1.12); opacity: 0; }
-}
-
 .scroll-cue {
   display: inline-flex;
   flex-direction: column;
@@ -569,11 +522,6 @@ body:not(.is-sealed) .hero-cta-wrap {
   text-decoration: none;
   color: rgba(247, 238, 220, 0.85);
   transition: opacity 0.4s ease;
-}
-
-body.is-sealed .scroll-cue {
-  opacity: 0;
-  pointer-events: none;
 }
 
 .scroll-cue svg {

@@ -236,11 +236,11 @@
   ]);
 
   /* -----------------------------------------------------------------------
-     4. Open Invitation Seal & Ambient Audio Toggle
+     4. Ambient Audio Toggle (Muted by Default)
      ----------------------------------------------------------------------- */
-  const openBtn = document.getElementById("openInviteBtn");
   const nav = document.querySelector(".floating-nav");
   const musicToggle = document.getElementById("musicToggle");
+  const autoScrollToggle = document.getElementById("autoScrollToggle");
 
   let audioEl = null;
   let audioCtx = null;
@@ -334,26 +334,8 @@
 
   musicToggle?.addEventListener("click", () => setMusicState(!musicOn));
 
-  function unlockInvitation(scrollToInvite) {
-    if (!document.body.classList.contains("is-sealed")) return;
-    document.body.classList.remove("is-sealed");
-    setMusicState(true);
-    if (scrollToInvite) {
-      const target = document.getElementById("invitation");
-      if (target) {
-        window.setTimeout(() => smoothScrollTo(target, 1050), 180);
-      }
-    }
-  }
-
-  openBtn?.addEventListener("click", () => unlockInvitation(true));
-
-  if (window.location.hash && window.location.hash !== "#hero") {
-    document.body.classList.remove("is-sealed");
-  }
-
   /* -----------------------------------------------------------------------
-     5. Silky Smooth Scroll Engine, Anchor Gliding, Progress Bar & Parallax
+     5. Silky Smooth Scroll Engine, Auto-Scroller, Progress Bar & Parallax
      ----------------------------------------------------------------------- */
   const revealObserver = new IntersectionObserver(
     (entries) => {
@@ -517,13 +499,106 @@
     window.requestAnimationFrame(runWheelInertia);
   }
 
+  // Minimal-speed gentle auto-scroller (pauses automatically on user interaction)
+  const AUTO_SCROLL_PX_PER_SEC = 26;
+  let autoScrollActive = false;
+  let autoScrollRafId = null;
+  let autoScrollLastTime = 0;
+  let autoScrollY = 0;
+
+  function updateAutoScrollBtn() {
+    if (!autoScrollToggle) return;
+    autoScrollToggle.setAttribute("aria-pressed", String(autoScrollActive));
+    autoScrollToggle.title = autoScrollActive ? "Pause auto-scroll" : "Resume auto-scroll";
+  }
+
+  function stopAutoScroll() {
+    if (!autoScrollActive && !autoScrollRafId) return;
+    autoScrollActive = false;
+    if (autoScrollRafId) {
+      window.cancelAnimationFrame(autoScrollRafId);
+      autoScrollRafId = null;
+    }
+    updateAutoScrollBtn();
+  }
+
+  function runAutoScroll(now) {
+    if (!autoScrollActive) return;
+    const dt = Math.min((now - autoScrollLastTime) / 1000, 0.1);
+    autoScrollLastTime = now;
+
+    const max = maxScrollY();
+    if (autoScrollY >= max - 1) {
+      stopAutoScroll();
+      return;
+    }
+
+    autoScrollY = Math.min(autoScrollY + AUTO_SCROLL_PX_PER_SEC * dt, max);
+    window.scrollTo({ top: autoScrollY, behavior: "instant" });
+    wheelTargetY = autoScrollY;
+    wheelCurrentY = autoScrollY;
+    updateScrollVisuals(autoScrollY);
+    autoScrollRafId = window.requestAnimationFrame(runAutoScroll);
+  }
+
+  function startAutoScroll() {
+    if (prefersReducedMotion || autoScrollActive) return;
+    if (anchorRafId) {
+      window.cancelAnimationFrame(anchorRafId);
+      anchorRafId = null;
+      isProgrammaticScroll = false;
+    }
+    wheelAnimating = false;
+    autoScrollY = window.scrollY || 0;
+    if (autoScrollY >= maxScrollY() - 2) {
+      autoScrollY = 0;
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    autoScrollActive = true;
+    autoScrollLastTime = performance.now();
+    updateAutoScrollBtn();
+    autoScrollRafId = window.requestAnimationFrame(runAutoScroll);
+  }
+
+  autoScrollToggle?.addEventListener("click", () => {
+    if (autoScrollActive) stopAutoScroll();
+    else startAutoScroll();
+  });
+
+  if (prefersReducedMotion) {
+    if (autoScrollToggle) autoScrollToggle.hidden = true;
+  } else {
+    updateAutoScrollBtn();
+    window.setTimeout(() => {
+      if ((window.scrollY || 0) < 40) startAutoScroll();
+      else updateAutoScrollBtn();
+    }, 1400);
+  }
+
+  // Pause auto-scroll on touch or keyboard scroll so it never fights the visitor
+  window.addEventListener("touchstart", stopAutoScroll, { passive: true });
+  window.addEventListener("keydown", (e) => {
+    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(e.key)) {
+      stopAutoScroll();
+    }
+  });
+  window.addEventListener("mousedown", (e) => {
+    const tag = e.target?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "BUTTON" || tag === "A") {
+      if (!autoScrollToggle || !autoScrollToggle.contains(e.target)) {
+        stopAutoScroll();
+      }
+    }
+  });
+
   if (isFinePointer && !prefersReducedMotion) {
     window.addEventListener(
       "wheel",
       (e) => {
-        if (document.body.classList.contains("is-sealed")) return;
         if (e.ctrlKey || e.metaKey || e.altKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
         if (canScrollElement(e.target, e.deltaY)) return;
+
+        stopAutoScroll();
 
         // Normalize wheel delta (line / page / pixel modes)
         let delta = e.deltaY;
@@ -561,9 +636,7 @@
       const target = document.querySelector(href);
       if (!target) return;
       e.preventDefault();
-      if (document.body.classList.contains("is-sealed")) {
-        document.body.classList.remove("is-sealed");
-      }
+      stopAutoScroll();
       smoothScrollTo(target, 1050);
     });
   });
@@ -573,7 +646,7 @@
   window.addEventListener(
     "scroll",
     () => {
-      if (!wheelAnimating && !isProgrammaticScroll) {
+      if (!wheelAnimating && !isProgrammaticScroll && !autoScrollActive) {
         const y = window.scrollY || 0;
         wheelTargetY = y;
         wheelCurrentY = y;
