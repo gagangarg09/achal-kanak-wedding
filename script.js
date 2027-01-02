@@ -499,8 +499,8 @@
     window.requestAnimationFrame(runWheelInertia);
   }
 
-  // Medium-speed cinematic auto-scroller (pauses automatically on user interaction)
-  const AUTO_SCROLL_PX_PER_SEC = 56;
+  // Brisk cinematic auto-scroller (pauses automatically on user interaction)
+  const AUTO_SCROLL_PX_PER_SEC = 110;
   let autoScrollActive = false;
   let autoScrollRafId = null;
   let autoScrollLastTime = 0;
@@ -572,7 +572,7 @@
     window.setTimeout(() => {
       if ((window.scrollY || 0) < 40) startAutoScroll();
       else updateAutoScrollBtn();
-    }, 800);
+    }, 500);
   }
 
   // Pause auto-scroll on touch or keyboard scroll so it never fights the visitor
